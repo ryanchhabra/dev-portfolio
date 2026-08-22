@@ -1,0 +1,558 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap');
+
+.p-console {
+  --ground: #0B0C0B;
+  --surface: #141614;
+  --ink: #E8EAE6;
+  --dim: #6E736C;
+  --mint: #3DDC97;
+  --tag: rgba(232, 234, 230, 0.28);
+
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+.p-console * {
+  box-sizing: border-box;
+}
+
+.p-console-mint {
+  color: var(--mint);
+}
+
+/* ---------- nav ---------- */
+.p-console-nav {
+  flex: none;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 clamp(1.25rem, 3vw, 2.25rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.p-console-wordmark {
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  flex: none;
+}
+
+.p-console-nav-items {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.p-console-nav-btn {
+  background: none;
+  border: none;
+  color: var(--dim);
+  font-family: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 0.4rem 0.1rem;
+}
+
+.p-console-nav-btn:hover {
+  color: var(--ink);
+}
+
+.p-console-nav-btn.is-active {
+  color: var(--mint);
+}
+
+.p-console-nav-btn:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+.p-console-nav-right {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.p-console-nav-text {
+  color: var(--dim);
+  text-decoration: none;
+  font-size: 0.78rem;
+}
+
+.p-console-nav-text:hover {
+  color: var(--ink);
+}
+
+.p-console-nav-text:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.p-console-mail-btn {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--mint);
+  color: var(--mint);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background 160ms ease;
+}
+
+.p-console-mail-btn:hover {
+  background: rgba(61, 220, 151, 0.12);
+}
+
+.p-console-mail-btn:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+/* ---------- main ---------- */
+.p-console-main {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.p-console-view {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  animation: p-console-fade 220ms ease both;
+}
+
+@keyframes p-console-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.p-console-tag {
+  position: absolute;
+  color: var(--tag);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.p-console-tag-a { top: 1.25rem; left: 1.25rem; }
+.p-console-tag-b { top: 1.25rem; right: 1.25rem; }
+.p-console-tag-c { bottom: 1.25rem; left: 1.25rem; }
+.p-console-tag-d { bottom: 1.25rem; right: 1.25rem; }
+.p-console-tag-e { top: 50%; right: 0.75rem; }
+
+/* ---------- home ---------- */
+.p-console-home {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.p-console-home-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-left: clamp(1.5rem, 4vw, 3rem);
+}
+
+.p-console-headline {
+  font-family: 'Inter Tight', ui-sans-serif, sans-serif;
+  font-size: clamp(2.2rem, 5.4vw, 3.75rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.p-console-mono-role {
+  color: var(--dim);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+.p-console-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.p-console-btn {
+  border: 1px solid var(--mint);
+  color: var(--mint);
+  text-decoration: none;
+  padding: 0.7rem 1.25rem;
+  font-size: 0.82rem;
+  border-radius: 4px;
+  transition: background 160ms ease;
+}
+
+.p-console-btn:hover {
+  background: rgba(61, 220, 151, 0.12);
+}
+
+.p-console-btn:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.p-console-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--dim);
+  text-underline-offset: 4px;
+  font-size: 0.82rem;
+}
+
+.p-console-link:hover {
+  color: var(--mint);
+  text-decoration-color: var(--mint);
+}
+
+.p-console-link:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.p-console-home-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.p-console-plate {
+  width: 100%;
+  max-width: 22rem;
+  aspect-ratio: 4 / 3;
+  background: rgba(61, 220, 151, 0.06);
+  border: 1px solid rgba(61, 220, 151, 0.35);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mint);
+  font-size: 0.78rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.p-console-chips {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.p-console-chip {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
+/* ---------- work ---------- */
+.p-console-work {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.p-console-dir-path {
+  flex: none;
+  color: var(--dim);
+  font-size: 0.82rem;
+  margin: 0 0 1rem;
+}
+
+.p-console-listing {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  display: flex;
+  flex-direction: column;
+}
+
+.p-console-listing::-webkit-scrollbar {
+  width: 6px;
+}
+
+.p-console-listing::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.p-console-entry {
+  display: block;
+  padding: 0.85rem 0.5rem 0.85rem 0.9rem;
+  text-decoration: none;
+  color: var(--ink);
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.p-console-entry:hover {
+  border-left-color: var(--mint);
+  background: var(--surface);
+}
+
+.p-console-entry:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: -2px;
+}
+
+.p-console-entry-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+}
+
+.p-console-entry-index {
+  color: var(--dim);
+}
+
+.p-console-entry-name {
+  transition: color 160ms ease;
+}
+
+.p-console-entry:hover .p-console-entry-name {
+  color: var(--mint);
+}
+
+.p-console-entry-dots {
+  flex: 1;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.18);
+  height: 0.6em;
+}
+
+.p-console-entry-year {
+  color: var(--dim);
+}
+
+.p-console-entry-stack {
+  color: var(--dim);
+  font-size: 0.78rem;
+}
+
+.p-console-entry-blurb {
+  margin: 0.4rem 0 0;
+  color: var(--dim);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  max-width: 52rem;
+}
+
+/* ---------- about ---------- */
+.p-console-about {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 1.5rem;
+  overflow-y: auto;
+}
+
+.p-console-about-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.p-console-prose {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0;
+}
+
+.p-console-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.p-console-table th {
+  text-align: left;
+  color: var(--dim);
+  font-weight: 400;
+  padding: 0 0.6rem 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.p-console-table td {
+  padding: 0.55rem 0.6rem 0.55rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+}
+
+.p-console-marks-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.p-console-marks-label {
+  color: var(--dim);
+  font-size: 0.78rem;
+  margin: 0;
+}
+
+.p-console-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+.p-console-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.p-console-mark-chip {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p-console-mark span {
+  font-size: 0.62rem;
+  color: var(--dim);
+}
+
+/* ---------- contact ---------- */
+.p-console-contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5rem;
+  height: 100%;
+}
+
+.p-console-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 34rem;
+}
+
+.p-console-kv-row {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.p-console-kv-key {
+  color: var(--dim);
+  width: 6.5rem;
+  flex: none;
+}
+
+.p-console-kv-val {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.p-console-kv-val.is-link:hover {
+  color: var(--mint);
+}
+
+.p-console-kv-val.is-link:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.p-console-kv-val.is-mint {
+  color: var(--mint);
+  display: inline-flex;
+  align-items: center;
+}
+
+.p-console-caret {
+  margin-left: 0.4rem;
+  color: var(--mint);
+  animation: p-console-blink 1.06s steps(1) infinite;
+}
+
+@keyframes p-console-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.p-console-email-big {
+  font-size: clamp(1.6rem, 4.4vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+  word-break: break-word;
+}
+
+/* ---------- motion & responsive ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .p-console-view {
+    animation: none;
+  }
+  .p-console-caret {
+    animation: none;
+  }
+  .p-console-entry,
+  .p-console-btn,
+  .p-console-mail-btn {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px), (max-height: 700px) {
+  .p-console {
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
+  .p-console-main {
+    overflow: visible;
+  }
+  .p-console-home,
+  .p-console-about-top {
+    grid-template-columns: 1fr;
+  }
+  .p-console-home-left {
+    padding-left: 0;
+  }
+  .p-console-tag {
+    display: none;
+  }
+}
