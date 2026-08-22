@@ -17,7 +17,7 @@ export default function Viewer({ entry, children }: { entry: StyleEntry; childre
       if (t && /input|textarea/i.test(t.tagName)) return
       if (e.key === 'ArrowRight' || e.key === 'j') navigate(`/s/${next.slug}`)
       if (e.key === 'ArrowLeft' || e.key === 'k') navigate(`/s/${prev.slug}`)
-      if (e.key === 'Escape') navigate('/')
+      if (e.key === 'Escape') navigate('/prototypes')
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -28,7 +28,7 @@ export default function Viewer({ entry, children }: { entry: StyleEntry; childre
       {children}
       <nav className="viewer-bar" aria-label="Prototype navigation">
         <Link className="vb-btn" to={`/s/${prev.slug}`} aria-label="Previous prototype">←</Link>
-        <Link className="vb-home" to="/">
+        <Link className="vb-home" to="/prototypes">
           <span className="vb-num">{entry.num}</span>
           <span className="vb-name">{entry.name}</span>
         </Link>
