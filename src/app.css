@@ -1,0 +1,901 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  color-scheme: dark;
+
+  /* background gradient */
+  --bg-angle: 160deg;
+  --bg-start: #17181a;
+  --bg-end: #121315;
+
+  /* accent gradient — role-bar, accent-text, dots, wordmark dot */
+  --accent-angle: 135deg;
+  --accent-start: #3ddc97;
+  --accent-end: #1fa97b;
+
+  /* rays container (the WebGL uniforms themselves are React props, not CSS) */
+  --rays-opacity: 0.55;
+
+  /* text colors */
+  --color-heading: #f5f4f1;
+  --color-role: #e2e0db;
+  --color-meta: #b7b5b0;
+  --color-wordmark: #d8d6d1;
+  --color-dim: #8a8884;
+
+  /* type scale — clamp() maxes */
+  --name-size-max: 6.2rem;
+  --role-size-max: 2rem;
+  --wordmark-size-max: 1.5rem;
+
+  /* how far the whole text column sits in from the left/right edges,
+     beyond the base padding-inline — used by .hero/.section and the
+     wordmark together so they shift in by the same amount */
+  --inward-shift: clamp(1rem, 5vw, 4rem);
+
+  /* motion */
+  --float-distance: 12px;
+  --bounce-distance: 5px;
+  --bounce-duration: 1.6s;
+  --reveal-duration: 600ms;
+  --reveal-rise: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Native scrollbar replaced by the custom accent progress bar below. */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+body {
+  background: linear-gradient(
+    var(--bg-angle),
+    var(--bg-start) 0%,
+    var(--bg-end) 100%
+  );
+  background-attachment: fixed;
+  color: #f0efec;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.page {
+  position: relative;
+}
+
+/* Custom scroll progress bar: a thin track pinned to the right edge of
+   the viewport, with a fill that grows from the top as you scroll down
+   — written straight to .scroll-progress-fill's height in App.tsx rather
+   than through React state, so it stays smooth during fast scrolling. */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 3px;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.scroll-progress-fill {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(var(--accent-angle), var(--accent-start), var(--accent-end));
+}
+
+/* react-bits LightRays (WebGL, via ogl) fanning out from the top-left corner.
+   position: fixed so it always covers the viewport, independent of how
+   tall the page grows — the background never scrolls, only the text does. */
+.rays {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--rays-opacity);
+  /* no mix-blend-mode: Safari composites a WebGL canvas under "screen"
+     very differently from Chrome (it washed the whole page green) —
+     plain opacity looks the same in both */
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(2.5rem, 8vh, 6rem);
+  padding-inline: calc(clamp(1.25rem, 8vw, 7rem) + var(--inward-shift));
+  overflow: hidden;
+}
+
+.wordmark {
+  position: fixed;
+  top: clamp(1.5rem, 4vh, 2.5rem);
+  left: calc(clamp(1.25rem, 8vw, 7rem) + var(--inward-shift));
+  z-index: 3;
+  margin: 0;
+  font-size: clamp(1.15rem, 2.4vw, var(--wordmark-size-max));
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-wordmark);
+}
+
+.wordmark-dot {
+  color: var(--accent-start);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  width: 100%;
+  min-width: 0;
+}
+
+.content > * + * {
+  margin-top: 1.6rem;
+}
+
+.name-heading {
+  margin: 0;
+  font-size: clamp(3rem, 9vw, var(--name-size-max));
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  color: var(--color-heading);
+}
+
+.accent-text {
+  background: linear-gradient(
+    var(--accent-angle),
+    var(--accent-start),
+    var(--accent-end)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: clamp(1.3rem, 2.6vw, var(--role-size-max));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-role);
+}
+
+.role-bar {
+  display: inline-block;
+  width: 2.75rem;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  flex-shrink: 0;
+}
+
+.content > .role {
+  margin-top: 0.9rem;
+}
+
+.meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  font-size: 19px;
+  color: var(--color-meta);
+}
+
+.meta-icon {
+  color: var(--accent-start);
+  flex-shrink: 0;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.5rem, 5vh, 3rem);
+  transform: translateX(-50%);
+}
+
+/* Its own fast opacity transition, independent of the hero's slower
+   scroll fade-out — set inline from App.tsx based on a small scrollY
+   threshold, so this disappears almost the instant scrolling starts. */
+.scroll-cue-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 200ms ease-out;
+}
+
+.scroll-cue-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+.scroll-cue-arrow {
+  color: var(--color-dim);
+  animation: bounce var(--bounce-duration) ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(var(--bounce-distance));
+  }
+}
+
+/* Placeholder content sections below the hero. Same left-justified column
+   and type vocabulary as the hero (.section-label mirrors .scroll-cue-label,
+   .section-heading is a smaller .name-heading) so it reads as one page.
+   Each is as tall as the screen, but scrolling is plain — no snapping —
+   and the text inside animates in via .reveal as it enters the viewport. */
+.section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(3rem, 9vh, 6rem);
+  padding-inline: calc(clamp(1.25rem, 8vw, 7rem) + var(--inward-shift));
+}
+
+.section-label {
+  margin: 0 0 0.85rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+.section-heading {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.1rem, 5vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+}
+
+.section-body {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--color-meta);
+}
+
+/* Reveal wraps each paragraph in its own div, so a plain adjacent-sibling
+   selector on .section-body itself can't see across that boundary. */
+.reveal:has(> .section-body) + .reveal > .section-body {
+  margin-top: 1rem;
+}
+
+/* Education & Experience sit side by side, so need more room than a
+   single text column. */
+.section--timelines {
+  max-width: 1560px;
+}
+
+.timelines-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 6vw, 4rem);
+  align-items: stretch;
+}
+
+.timeline-col-heading {
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-role);
+}
+
+/* Experience column stretches to Education's height (align-items: stretch
+   on .timelines-grid). .exp-list is a CSS grid, not flex — the row split
+   (which row is open) is driven directly from React state (openExpIndex
+   in App.tsx) as an explicit `grid-template-rows` value, e.g.
+   "minmax(0,1fr) minmax(0,3fr) minmax(0,1fr) ...". Grid track `fr` units
+   always sum to exactly the container's own height, no exceptions — so
+   the total can't change no matter which row is open or how much its
+   content needs. minmax(0, Nfr) (not just Nfr) is required: a plain `fr`
+   track still has an implicit automatic minimum size based on its
+   content, which is exactly the "can't compress past content size"
+   problem flexbox kept hitting; minmax(0, ...) removes that floor.
+   No transitions anywhere in this component right now, by request —
+   rows snap open/closed instantly. */
+.timeline-col--exp {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-col--exp .exp-list {
+  /* No flex-grow here on purpose: .exp-list gets an EXPLICIT pixel height
+     from App.tsx (matched to Education's height), and a flex item whose
+     flex-basis isn't `auto` ignores its own `height` property entirely
+     for sizing, using flex-basis/grow instead — `flex: 1` (basis 0%) was
+     silently discarding the explicit height the whole time, which is why
+     it kept growing anyway. flex-basis: auto here means "use `height`". */
+  flex: 0 0 auto;
+  display: grid;
+  transition: grid-template-rows 320ms ease;
+}
+
+.timeline-col--exp .exp-list > .reveal {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.timeline-col--exp .exp-list > .reveal > .exp-row {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+}
+
+@media (max-width: 780px) {
+  .timelines-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* Education: only a couple of entries, so plain accent-bordered blocks
+   read better than a connecting timeline built for a longer list. */
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.education-item {
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--accent-start);
+}
+
+/* Two rows, each a name/detail on the left flush with its year/location
+   on the right, on the same baseline — a 2-column grid in source order
+   (name, years, degree, location) rather than two independently-stacked
+   blocks, so each pair actually lines up. */
+.edu-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: 1.5rem;
+  row-gap: 0.3rem;
+}
+
+.edu-header h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.edu-degree {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-meta);
+}
+
+.edu-years,
+.edu-location {
+  margin: 0;
+  text-align: right;
+  font-style: italic;
+  color: var(--color-dim);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.edu-divider {
+  border: none;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 0.9rem 0 0;
+}
+
+.edu-courses {
+  margin: 0.9rem 0 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-meta);
+}
+
+.edu-awards {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.edu-awards li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--color-meta);
+}
+
+.edu-awards li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-start);
+}
+
+/* Experience: collapsed rows — just title/org/period visible — that
+   expand on hover to reveal the location/type/description underneath.
+   Padded on the sides so text isn't flush against the row edges. */
+.exp-list {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.exp-row {
+  padding: 1.5rem 1.25rem 1.5rem 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid rgba(61, 220, 151, 0.18);
+  cursor: default;
+  transition: background-color 320ms ease, border-left-color 320ms ease;
+}
+
+.exp-list > .reveal:last-child .exp-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.exp-row--open {
+  background-color: rgba(255, 255, 255, 0.035);
+  border-left-color: var(--accent-start);
+}
+
+/* One accent tone per category, echoing the tech-pill coloring idea —
+   set on the row so both the Type value and (via currentColor) anything
+   else scoped to it can pick it up. */
+.exp-row[data-category="Internship"] {
+  --category-color: var(--accent-start);
+}
+
+.exp-row[data-category="Leadership"] {
+  --category-color: #e8b34d;
+}
+
+.exp-row[data-category="Freelance"] {
+  --category-color: #7aa2f7;
+}
+
+.exp-row-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.exp-row-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 0.6rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.exp-row-title h4 {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-heading);
+}
+
+.exp-org {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--color-role);
+}
+
+.exp-period {
+  flex-shrink: 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--color-dim);
+}
+
+/* Collapsed by default; fades/grows open on the one row App.tsx has
+   marked open. Safe to animate locally now (grid-template-rows 0fr→1fr,
+   same trick as before) because the OUTER row-track sizing above is what
+   guarantees the list's total height, not this — so this reveal can't
+   reintroduce the old "total height creeps up" bug no matter how it's
+   timed; it only ever redistributes space *within* a row whose own size
+   is already fixed by its grid track. */
+.exp-row-details {
+  display: grid;
+  /* minmax(0, __fr), not a bare `__fr` — a bare fr track is really
+     minmax(auto, __fr), whose "auto" minimum is content-based, so it
+     never truly collapses to 0. That residual few px of leftover height
+     was exactly what was throwing the header off-center at rest. */
+  grid-template-rows: minmax(0, 0fr);
+  opacity: 0;
+  transition: grid-template-rows 320ms ease, opacity 220ms ease;
+}
+
+.exp-row-details-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 0.85rem;
+}
+
+.exp-row--open .exp-row-details {
+  grid-template-rows: minmax(0, 1fr);
+  opacity: 1;
+}
+
+.exp-row-meta {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.exp-row-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.exp-row-meta span:first-child {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+.exp-row-meta span:last-child {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-meta);
+}
+
+/* Only the "Type" row (2nd of the two meta columns) gets the per-category
+   color — Location stays neutral. */
+.exp-row-meta div:nth-child(2) span:last-child {
+  color: var(--category-color, var(--color-meta));
+}
+
+.exp-row-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-meta);
+}
+
+/* 8 project cards need more room side by side than the single-column
+   sections, same idiom as .section--timelines. */
+.section--work {
+  max-width: 1400px;
+}
+
+/* Contact's 3-card row needs more room than the single-column default
+   too, so it actually fills more of the screen instead of sitting in a
+   narrow column like a plain link list did. */
+.section--contact {
+  max-width: 1200px;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card look borrows the site's established "bordered surface" language
+   (subtle background + hairline border + soft radius) rather than
+   inventing a new visual style. */
+/* Renders as an <a> in App.tsx when the project has a url (whole card
+   clickable), or a plain <div> otherwise — reset link defaults either
+   way since a <div> never had them to begin with. */
+.work-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.work-card:hover {
+  border-color: var(--accent-start);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.work-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.work-card-head h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+/* Now a plain span (the whole card is the <a> when it has a link, so
+   this can't be a nested anchor) — the rotate targets it directly. */
+.work-card-link {
+  display: inline-block;
+  flex-shrink: 0;
+  color: var(--color-dim);
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: color 220ms ease, transform 220ms ease;
+}
+
+.work-card:hover .work-card-link {
+  color: var(--accent-start);
+  transform: rotate(45deg);
+}
+
+.work-card-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-meta);
+}
+
+.work-card-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* Neutral at rest again. --pill-color is set inline per-tag from that
+   tech's real simple-icons brand hex (see App.tsx, with a few manual
+   overrides for brands that are pure/near-black and would be invisible
+   here) — held in reserve for the two hover states below rather than
+   shown at rest. */
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--color-meta);
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease,
+    color 160ms ease;
+}
+
+/* Hovering ANYWHERE on the card lights up every pill in it, each in its
+   own tech's color. */
+.work-card:hover .tech-pill {
+  border-color: var(--pill-color, var(--accent-start));
+  background: color-mix(in srgb, var(--pill-color, var(--accent-start)) 15%, transparent);
+  color: var(--pill-color, var(--accent-start));
+}
+
+.work-card:hover .tech-pill-icon {
+  color: var(--pill-color, var(--accent-start));
+}
+
+/* On top of that, hovering an individual pill still gets its own extra
+   reaction — a lift plus the fill deepening further. */
+.tech-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--pill-color, var(--accent-start));
+  background: color-mix(in srgb, var(--pill-color, var(--accent-start)) 32%, transparent);
+  color: var(--pill-color, var(--accent-start));
+}
+
+.tech-pill:hover .tech-pill-icon {
+  color: var(--pill-color, var(--accent-start));
+}
+
+.tech-pill-icon {
+  flex-shrink: 0;
+  color: var(--color-dim);
+  transition: color 160ms ease;
+}
+
+/* Contact cards reuse the work-card "bordered surface" language, sized
+   up and laid out in a row so the section reads as fuller/bigger than a
+   plain link list — see .section--contact below for the wider column. */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 780px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.85rem 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  text-decoration: none;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.contact-card:hover {
+  border-color: var(--accent-start);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.contact-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-dim);
+  transition: color 220ms ease;
+}
+
+.contact-card-icon-svg {
+  width: 22px;
+  height: 22px;
+  color: inherit;
+}
+
+.contact-card:hover .contact-card-icon {
+  color: var(--accent-start);
+}
+
+.contact-card-label {
+  flex: 1;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.contact-card-arrow {
+  flex-shrink: 0;
+  display: inline-block;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--color-dim);
+  transition: transform 220ms ease, color 220ms ease;
+}
+
+.contact-card:hover .contact-card-arrow {
+  color: var(--accent-start);
+  transform: rotate(45deg);
+}
+
+a:focus-visible {
+  outline: 2px solid #3ddc97;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* FloatIn (ported from alphamath): a mount-triggered CSS transition,
+   not a keyframe animation, so each instance's delay/duration is set
+   inline via style props rather than baked into the stylesheet. */
+.float-in {
+  opacity: 0;
+  transform: translateY(var(--float-distance));
+  transition-property: opacity, transform;
+  transition-timing-function: ease-out;
+  will-change: opacity, transform;
+}
+
+.float-in-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reveal: same fade+rise language as .float-in, but triggered by scroll
+   position (IntersectionObserver in Reveal.tsx) instead of on mount, and
+   fires once — it doesn't fade back out when scrolled past. */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-rise));
+  transition-property: opacity, transform;
+  transition-duration: var(--reveal-duration);
+  transition-timing-function: ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-in,
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .scroll-cue-arrow {
+    animation: none;
+  }
+
+  /* the WebGL rays are driven by requestAnimationFrame in LightRays.tsx,
+     not CSS, so they are hidden here rather than "paused" */
+  .rays {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding-inline: 1.25rem;
+  }
+}
