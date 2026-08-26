@@ -839,14 +839,16 @@ function App() {
         </div>
       </section>
 
-      <DevPanel
-        rays={rays}
-        onRaysChange={setRays}
-        delays={delays}
-        onDelaysChange={setDelays}
-        floatDuration={floatDuration}
-        onFloatDurationChange={setFloatDuration}
-      />
+      {import.meta.env.DEV && (
+        <DevPanel
+          rays={rays}
+          onRaysChange={setRays}
+          delays={delays}
+          onDelaysChange={setDelays}
+          floatDuration={floatDuration}
+          onFloatDurationChange={setFloatDuration}
+        />
+      )}
     </main>
   );
 }

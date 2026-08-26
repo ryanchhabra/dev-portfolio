@@ -6,3 +6,5 @@ dist-ssr/
 tsconfig.tsbuildinfo
 .claude/
 PROJECTS.md
+.vercel
+.env*
