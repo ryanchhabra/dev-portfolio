@@ -178,7 +178,7 @@ const WORK_PROJECTS: WorkProject[] = [
     title: "Physics Tutoring — Homework & Grading Portal",
     featured: true,
     description:
-      "The homework site for my mom's AP Physics tutoring business, used by ~50 students. The tutor builds assignments, students turn in photos of their handwritten work, and the tutor grades it all in one place.",
+      "The homework site for an AP Physics tutoring business, used by ~50 students. The tutor builds assignments, students turn in photos of their handwritten work, and the tutor grades it all in one place.",
     bullets: [
       "Assignments get built from a question bank I write as Markdown packs, with LaTeX for the math (KaTeX on the frontend)",
       "MCQs grade themselves the moment a student submits; FRQs go into a grading queue for the tutor",
