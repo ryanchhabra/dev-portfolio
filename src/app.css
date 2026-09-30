@@ -636,6 +636,12 @@ body {
   gap: 1.5rem;
 }
 
+/* Featured projects span both columns (collapses naturally to one
+   column on narrow screens since the grid itself goes to 1fr). */
+.work-grid-wide {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 900px) {
   .work-grid {
     grid-template-columns: 1fr;
@@ -702,6 +708,20 @@ body {
   font-size: 15px;
   line-height: 1.6;
   color: var(--color-meta);
+}
+
+.work-card-bullets {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-meta);
+}
+
+.work-card-bullets li::marker {
+  color: var(--accent-start);
 }
 
 .work-card-tech {

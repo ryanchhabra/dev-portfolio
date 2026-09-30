@@ -9,9 +9,6 @@ import {
   siSupabase,
   siAnthropic,
   siVercel,
-  siNodedotjs,
-  siExpress,
-  siSocketdotio,
   siVite,
   siReactrouter,
   siGithub,
@@ -160,8 +157,6 @@ const TECH_COLOR_OVERRIDES: Record<string, string> = {
   Vercel: "#FFFFFF",
   "Next.js": "#FFFFFF",
   "Claude API": "#D97757",
-  Express: "#CBD5E1",
-  "Socket.io": "#22D3EE",
 };
 
 function pillColor(tag: TechTag): string | undefined {
@@ -171,15 +166,45 @@ function pillColor(tag: TechTag): string | undefined {
 interface WorkProject {
   title: string;
   description: string;
+  /** Extra detail, only used on the double-wide featured cards. */
+  bullets?: string[];
+  featured?: boolean;
   url?: string;
   tech: TechTag[];
 }
 
 const WORK_PROJECTS: WorkProject[] = [
   {
-    title: "Physics Tutoring — Internal Ops Platform",
+    title: "Physics Tutoring — Homework & Grading Portal",
+    featured: true,
     description:
-      "Internal tool for a physics tutoring business replacing spreadsheets for scheduling, attendance, and billing — a cron job polls Gmail for Venmo/PayPal/Zelle payments and reconciles them against students via fuzzy matching, with an AI console that can propose (never auto-apply) data fixes.",
+      "The homework site for my mom's AP Physics tutoring business, used by ~50 students. She builds assignments, they turn in photos of their handwritten work, and she grades it all in one place.",
+    bullets: [
+      "Assignments get built from a question bank I write as Markdown packs, with LaTeX for the math (KaTeX on the frontend)",
+      "MCQs grade themselves the moment a student submits; FRQs go into a grading queue for her",
+      "Students upload phone photos of their work, which get compressed in the browser first, with a server-side fallback for iPhone HEIC files that won't convert client-side",
+      "Built-in teacher/student messaging over Supabase Realtime, so feedback on an FRQ shows up right next to the submission",
+    ],
+    tech: [
+      { label: "Next.js", icon: siNextdotjs },
+      { label: "React", icon: siReact },
+      { label: "TypeScript", icon: siTypescript },
+      { label: "Tailwind CSS", icon: siTailwindcss },
+      { label: "Supabase", icon: siSupabase },
+      { label: "Vercel", icon: siVercel },
+    ],
+  },
+  {
+    title: "Physics Tutoring — Internal Ops Platform",
+    featured: true,
+    description:
+      "The back-office side of the same business. It replaced the spreadsheet she was using for scheduling, attendance, and billing, and it's teacher-only.",
+    bullets: [
+      "A cron job checks Gmail every 15 minutes for Venmo, PayPal, and Zelle payment emails and fuzzy-matches the sender to a parent. It only suggests matches, so nothing hits the ledger until she confirms it",
+      "Attendance comes in from Teams CSV exports. Students who show up to a group they're not in get flagged, so a makeup class doesn't get billed twice",
+      "Monthly invoices get drafted automatically, with late fees she can waive before anything goes out",
+      "Has a Claude-powered console that can look up any data she asks about, but it has to show her any change it wants to make and wait for a yes",
+    ],
     tech: [
       { label: "Next.js", icon: siNextdotjs },
       { label: "React", icon: siReact },
@@ -195,23 +220,10 @@ const WORK_PROJECTS: WorkProject[] = [
   {
     title: "Physics Tutoring — Promotional Site",
     description:
-      "Public-facing marketing site for the same tutoring business — static content linking out to the student/teacher portal below.",
+      "Public-facing marketing site for the same tutoring business — static content linking out to the student/teacher portal.",
     tech: [
       { label: "Next.js", icon: siNextdotjs },
       { label: "TypeScript", icon: siTypescript },
-    ],
-  },
-  {
-    title: "Physics Tutoring — Homework & Grading Portal",
-    description:
-      "A full-stack platform for ~50 AP Physics students: the teacher builds MCQ/FRQ assignments, students submit photographed handwritten work, MCQs auto-grade instantly, and FRQs are graded and messaged back through a built-in teacher/student chat.",
-    tech: [
-      { label: "Next.js", icon: siNextdotjs },
-      { label: "React", icon: siReact },
-      { label: "TypeScript", icon: siTypescript },
-      { label: "Tailwind CSS", icon: siTailwindcss },
-      { label: "Supabase", icon: siSupabase },
-      { label: "Vercel", icon: siVercel },
     ],
   },
   {
@@ -224,35 +236,6 @@ const WORK_PROJECTS: WorkProject[] = [
       { label: "TypeScript", icon: siTypescript },
       { label: "Supabase", icon: siSupabase },
       { label: "Tailwind CSS", icon: siTailwindcss },
-    ],
-  },
-  {
-    title: "Daailyy",
-    description:
-      "A tiny closed-group app for three friends to rate each day 1–10 with a note — an Excel-style year-grid heatmap, week/month stats, and per-user rating-color themes, gated to a private Discord allowlist.",
-    tech: [
-      { label: "Next.js", icon: siNextdotjs },
-      { label: "React", icon: siReact },
-      { label: "TypeScript", icon: siTypescript },
-      { label: "Tailwind CSS", icon: siTailwindcss },
-      { label: "Python", icon: siPython },
-      { label: "FastAPI", icon: siFastapi },
-      { label: "Supabase", icon: siSupabase },
-    ],
-  },
-  {
-    title: "Seep Online",
-    description:
-      "Real-time multiplayer Seep (a traditional Indian card game) with invite-only room codes and AI bot seats across four difficulty tiers, backed by a server-authoritative architecture where hands are redacted per-socket — even from the AI's own search.",
-    url: "https://seep-online.vercel.app",
-    tech: [
-      { label: "Next.js", icon: siNextdotjs },
-      { label: "React", icon: siReact },
-      { label: "TypeScript", icon: siTypescript },
-      { label: "Tailwind CSS", icon: siTailwindcss },
-      { label: "Node.js", icon: siNodedotjs },
-      { label: "Express", icon: siExpress },
-      { label: "Socket.io", icon: siSocketdotio },
     ],
   },
   {
@@ -751,7 +734,11 @@ function App() {
               ? { href: project.url, target: "_blank", rel: "noreferrer" }
               : {};
             return (
-              <Reveal key={project.title} delay={160 + i * 40}>
+              <Reveal
+                key={project.title}
+                delay={160 + i * 40}
+                className={project.featured ? "work-grid-wide" : undefined}
+              >
                 <CardTag className="work-card" {...cardLinkProps}>
                   <div className="work-card-head">
                     <h3>{project.title}</h3>
@@ -762,6 +749,13 @@ function App() {
                     )}
                   </div>
                   <p className="work-card-desc">{project.description}</p>
+                  {project.bullets && (
+                    <ul className="work-card-bullets">
+                      {project.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
                   <div className="work-card-tech">
                     {project.tech.map((tag) => (
                       <span
