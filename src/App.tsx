@@ -178,10 +178,10 @@ const WORK_PROJECTS: WorkProject[] = [
     title: "Physics Tutoring — Homework & Grading Portal",
     featured: true,
     description:
-      "The homework site for my mom's AP Physics tutoring business, used by ~50 students. She builds assignments, they turn in photos of their handwritten work, and she grades it all in one place.",
+      "The homework site for my mom's AP Physics tutoring business, used by ~50 students. The tutor builds assignments, students turn in photos of their handwritten work, and the tutor grades it all in one place.",
     bullets: [
       "Assignments get built from a question bank I write as Markdown packs, with LaTeX for the math (KaTeX on the frontend)",
-      "MCQs grade themselves the moment a student submits; FRQs go into a grading queue for her",
+      "MCQs grade themselves the moment a student submits; FRQs go into a grading queue for the tutor",
       "Students upload phone photos of their work, which get compressed in the browser first, with a server-side fallback for iPhone HEIC files that won't convert client-side",
       "Built-in teacher/student messaging over Supabase Realtime, so feedback on an FRQ shows up right next to the submission",
     ],
@@ -198,12 +198,12 @@ const WORK_PROJECTS: WorkProject[] = [
     title: "Physics Tutoring — Internal Ops Platform",
     featured: true,
     description:
-      "The back-office side of the same business. It replaced the spreadsheet she was using for scheduling, attendance, and billing, and it's teacher-only.",
+      "The back-office side of the same business. It replaced the spreadsheet the tutor was using for scheduling, attendance, and billing, and it's teacher-only.",
     bullets: [
-      "A cron job checks Gmail every 15 minutes for Venmo, PayPal, and Zelle payment emails and fuzzy-matches the sender to a parent. It only suggests matches, so nothing hits the ledger until she confirms it",
+      "A cron job checks Gmail every 15 minutes for Venmo, PayPal, and Zelle payment emails and fuzzy-matches the sender to a parent. It only suggests matches, so nothing hits the ledger until the tutor confirms it",
       "Attendance comes in from Teams CSV exports. Students who show up to a group they're not in get flagged, so a makeup class doesn't get billed twice",
-      "Monthly invoices get drafted automatically, with late fees she can waive before anything goes out",
-      "Has a Claude-powered console that can look up any data she asks about, but it has to show her any change it wants to make and wait for a yes",
+      "Monthly invoices get drafted automatically, with late fees the tutor can waive before anything goes out",
+      "Has a Claude-powered console that can look up any data the tutor asks about, but it has to show the tutor any change it wants to make and wait for a yes",
     ],
     tech: [
       { label: "Next.js", icon: siNextdotjs },
