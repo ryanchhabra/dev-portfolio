@@ -1,0 +1,203 @@
+/* Shared positioning for all scrollspy variants: fixed, vertically
+   centered, sitting just inside the scroll-progress track on the right
+   edge (that track is right:0/width:3px/z-index:50). */
+.spy {
+  position: fixed;
+  top: 50%;
+  right: clamp(1.5rem, 4vw, 3.25rem);
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.spy button {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------------
+   Variant: dots — a rail of small dots; the label for each row fades in
+   and slides out to the left on hover or when that section is active.
+--------------------------------------------------------------------- */
+.spy--dots {
+  gap: 18px;
+}
+
+.spy-dot-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.spy-dot-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-meta);
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 220ms ease, transform 220ms ease, color 220ms ease;
+  white-space: nowrap;
+}
+
+.spy-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-dim);
+  transition: background 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.spy-dot-row:hover .spy-dot-label,
+.spy-dot-row.is-active .spy-dot-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.spy-dot-row:hover .spy-dot-label {
+  color: var(--color-heading);
+}
+
+.spy-dot-row.is-active .spy-dot-label {
+  color: var(--accent-start);
+}
+
+.spy-dot-row:hover .spy-dot,
+.spy-dot-row.is-active .spy-dot {
+  background: var(--accent-start);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-start) 22%, transparent);
+}
+
+.spy-dot-row.is-active .spy-dot {
+  transform: scale(1.3);
+}
+
+/* ---------------------------------------------------------------------
+   Variant: labels — always-visible mono labels, right-aligned, with a
+   short accent tick that grows in next to the active row.
+--------------------------------------------------------------------- */
+.spy--labels {
+  gap: 14px;
+}
+
+.spy-label-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spy-label-text {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+  transition: color 220ms ease;
+}
+
+.spy-label-tick {
+  width: 0px;
+  height: 1.5px;
+  background: var(--accent-start);
+  transition: width 260ms ease;
+}
+
+.spy-label-row:hover .spy-label-text {
+  color: var(--color-heading);
+}
+
+.spy-label-row.is-active .spy-label-text {
+  color: var(--accent-start);
+}
+
+.spy-label-row.is-active .spy-label-tick {
+  width: 18px;
+}
+
+/* ---------------------------------------------------------------------
+   Variant: ticks — a numbered timeline: connecting line segments fill
+   with the accent as you scroll past each section, and the label for a
+   row only reveals itself on hover or while active.
+--------------------------------------------------------------------- */
+.spy--ticks {
+  gap: 0;
+}
+
+.spy-tick-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 9px;
+}
+
+.spy-tick-num {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.65rem;
+  color: var(--color-dim);
+  transition: color 220ms ease;
+  min-width: 1.2em;
+  text-align: right;
+}
+
+.spy-tick-line {
+  width: 16px;
+  height: 1.5px;
+  background: var(--color-dim);
+  opacity: 0.5;
+  transition: background 220ms ease, opacity 220ms ease, width 220ms ease;
+}
+
+.spy-tick-text {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-heading);
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity 220ms ease, max-width 260ms ease;
+}
+
+.spy-tick-row:hover .spy-tick-text,
+.spy-tick-row.is-active .spy-tick-text {
+  opacity: 1;
+  max-width: 140px;
+}
+
+.spy-tick-row:hover .spy-tick-num {
+  color: var(--color-heading);
+}
+
+.spy-tick-row.is-active .spy-tick-num {
+  color: var(--accent-start);
+}
+
+.spy-tick-row.is-active .spy-tick-line {
+  background: var(--accent-start);
+  opacity: 1;
+  width: 22px;
+}
+
+.spy-tick-row.is-past .spy-tick-line {
+  background: var(--accent-start);
+  opacity: 0.6;
+}
+
+.spy-tick-row.is-past .spy-tick-num {
+  color: var(--color-meta);
+}
+
+@media (max-width: 860px) {
+  .spy {
+    display: none;
+  }
+}

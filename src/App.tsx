@@ -21,6 +21,7 @@ import DevPanel, {
   type RaysConfig,
   type DelayConfig,
 } from "./components/DevPanel";
+import ScrollSpyNav from "./components/ScrollSpyNav";
 
 function LocationIcon() {
   return (
@@ -523,7 +524,7 @@ function App() {
         ryanchhab<span className="wordmark-dot">.</span>dev
       </FloatIn>
 
-      <section className="hero">
+      <section className="hero" id="home">
         <div className="content">
           <FloatIn
             delay={delays.name}
@@ -579,7 +580,7 @@ function App() {
         </FloatIn>
       </section>
 
-      <section className="section">
+      <section className="section" id="about">
         <Reveal>
           <p className="section-label">About Me</p>
         </Reveal>
@@ -603,7 +604,7 @@ function App() {
         </Reveal>
       </section>
 
-      <section className="section section--timelines">
+      <section className="section section--timelines" id="background">
         <Reveal>
           <p className="section-label">Background</p>
         </Reveal>
@@ -720,7 +721,7 @@ function App() {
         </div>
       </section>
 
-      <section className="section section--work">
+      <section className="section section--work" id="work">
         <Reveal>
           <p className="section-label">Work</p>
         </Reveal>
@@ -779,7 +780,7 @@ function App() {
         </div>
       </section>
 
-      <section className="section section--contact">
+      <section className="section section--contact" id="contact">
         <Reveal>
           <p className="section-label">Contact</p>
         </Reveal>
@@ -832,6 +833,8 @@ function App() {
           </Reveal>
         </div>
       </section>
+
+      <ScrollSpyNav variant="labels" />
 
       {import.meta.env.DEV && (
         <DevPanel
