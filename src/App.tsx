@@ -9,8 +9,6 @@ import {
   siSupabase,
   siAnthropic,
   siVercel,
-  siVite,
-  siReactrouter,
   siGithub,
   type SimpleIcon,
 } from "simple-icons";
@@ -219,50 +217,27 @@ const WORK_PROJECTS: WorkProject[] = [
     ],
   },
   {
-    title: "Physics Tutoring — Promotional Site",
+    title: "UW Course Planner",
+    featured: true,
+    url: "https://courseplanner.ryanchhab.dev",
     description:
-      "Public-facing marketing site for the same tutoring business — static content linking out to the student/teacher portal.",
-    tech: [
-      { label: "Next.js", icon: siNextdotjs },
-      { label: "TypeScript", icon: siTypescript },
+      "A degree planner for UW students. You drag courses into quarters for all four years, and it checks prereqs and tracks how close you are to graduating.",
+    bullets: [
+      "The degree audit covers 350+ UW majors, minors, and options. The rules live as YAML files in the repo, so they get reviewed in PRs and validated in CI",
+      "A GitHub Actions job scrapes UW's catalog and Time Schedule every night. The prereq text gets parsed into AND/OR trees, and past offerings are used to guess which quarters a course will actually run",
+      "The schedule builder finds section combos that fit together and puts each day on a campus map with walking times between buildings",
+      "You can import your MyUW transcript PDF to fill in what you've already taken, or skip making an account and try it as a guest",
+      "Rooms and instructors are behind a UW NetID login, so there's a small Chrome extension that reads them with your own session and keeps the data on your device",
     ],
-  },
-  {
-    title: "Finance Dashboard",
-    description:
-      "A private dashboard replacing a spreadsheet for tracking a monthly allowance — categorized expenses, spendable balance, a 6-month spending trend, and an automatic month-end rollover of over/underspend.",
     tech: [
       { label: "Next.js", icon: siNextdotjs },
       { label: "React", icon: siReact },
       { label: "TypeScript", icon: siTypescript },
+      { label: "Tailwind CSS", icon: siTailwindcss },
+      { label: "Python", icon: siPython },
+      { label: "FastAPI", icon: siFastapi },
       { label: "Supabase", icon: siSupabase },
-      { label: "Tailwind CSS", icon: siTailwindcss },
-    ],
-  },
-  {
-    title: "Alpha Math",
-    description:
-      "Marketing site for Alpha Math, a free competitive-math enrichment program I founded in Redmond, WA — program info by grade band, a tutor directory, and a donation page routed through our fiscal sponsor, Junior Asha.",
-    url: "https://alphamathredmond.github.io/",
-    tech: [
-      { label: "React", icon: siReact },
-      { label: "TypeScript", icon: siTypescript },
-      { label: "Vite", icon: siVite },
-      { label: "Tailwind CSS", icon: siTailwindcss },
-      { label: "React Router", icon: siReactrouter },
-    ],
-  },
-  {
-    title: "FTC 11138 — Robo Eclipse",
-    description:
-      "Team site for Robo Eclipse, my FIRST Tech Challenge robotics team — season competitions, a robot gallery, team roster, and an outreach section covering workshops across three countries and seminars with Microsoft and Boeing.",
-    url: "https://ftc11138.github.io",
-    tech: [
-      { label: "React", icon: siReact },
-      { label: "TypeScript", icon: siTypescript },
-      { label: "Vite", icon: siVite },
-      { label: "Tailwind CSS", icon: siTailwindcss },
-      { label: "React Router", icon: siReactrouter },
+      { label: "Vercel", icon: siVercel },
     ],
   },
 ];
