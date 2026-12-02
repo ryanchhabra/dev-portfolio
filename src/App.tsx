@@ -288,7 +288,7 @@ const EXPERIENCE_ITEMS: ExperienceEntry[] = [
     location: "Australia",
     category: "Internship",
     description:
-      "Assist with design, installation, programming, and commissioning of smart home automation systems — lighting, climate, security, and entertainment — plus calibrating high-end home cinema AV processing.",
+      "Help design, install, and program smart home systems (lighting, climate, security, AV) on customer sites. Also building the team an internal planning tool for laying out full systems, with a Claude-powered agent that can draft a plan from a brief or schematic. Everything it proposes lands as a reviewable diff, so nothing changes until someone approves it.",
   },
   {
     title: "Software Lead",
