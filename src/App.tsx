@@ -273,6 +273,15 @@ interface ExperienceEntry {
 
 const EXPERIENCE_ITEMS: ExperienceEntry[] = [
   {
+    title: "Software Team Member",
+    org: "Advanced Robotics at UW (ARUW)",
+    period: "2026 — Present",
+    location: "Seattle, WA",
+    category: "Robotics",
+    description:
+      "Write embedded C++ firmware for the team's RoboMaster robots. Fixed the engineer robot's wrist inverse-kinematics solver at a singularity, cutting mean orientation error from 5.9° to 0.13°, and added CI jobs that boot the robot simulator on every merge request.",
+  },
+  {
     title: "Intern",
     org: "AutoNest — Smart Home Automation",
     period: "2026 — Present",
@@ -298,24 +307,6 @@ const EXPERIENCE_ITEMS: ExperienceEntry[] = [
     category: "Internship",
     description:
       "Built web features and migrated the site architecture from a legacy framework to React + Vite, improving performance and UX.",
-  },
-  {
-    title: "Club President",
-    org: "Competitive Programming Club",
-    period: "2022 — 2026",
-    location: "Tesla STEM HS",
-    category: "Leadership",
-    description:
-      "Organized weekly practice sessions on algorithms and problem-solving, and coached members for the USA Computing Olympiad.",
-  },
-  {
-    title: "Freelance Drone Videographer",
-    org: "Self-employed",
-    period: "2024 — Present",
-    location: "Seattle, WA",
-    category: "Freelance",
-    description:
-      "Produce aerial footage for real estate and construction firms, marketing services via social media and referrals.",
   },
 ];
 
