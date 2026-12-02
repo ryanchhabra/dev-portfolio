@@ -279,7 +279,7 @@ const EXPERIENCE_ITEMS: ExperienceEntry[] = [
     location: "Seattle, WA",
     category: "Robotics",
     description:
-      "Write embedded C++ firmware for the team's RoboMaster robots. Fixed the engineer robot's wrist inverse-kinematics solver at a singularity, cutting mean orientation error from 5.9° to 0.13°, and added CI jobs that boot the robot simulator on every merge request.",
+      "Write embedded C++ firmware for the team's RoboMaster robots, mostly motion control and kinematics, plus CI and testing. Also built my own test bench for comparing firmware changes on a real robot. It logs data over the debug probe and turns each run into a report with plots, which makes things like tuning controllers a lot less guesswork.",
   },
   {
     title: "Intern",
