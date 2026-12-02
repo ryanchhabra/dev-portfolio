@@ -288,7 +288,7 @@ const EXPERIENCE_ITEMS: ExperienceEntry[] = [
     location: "Australia",
     category: "Internship",
     description:
-      "Help design, install, and program smart home systems (lighting, climate, security, AV) on customer sites. Also building the team an internal planning tool for laying out full systems, with a Claude-powered agent that can draft a plan from a brief or schematic. Everything it proposes lands as a reviewable diff, so nothing changes until someone approves it.",
+      "Help design, install, and program smart home systems (lighting, climate, security, AV) on customer sites. Also building an AI agent that programs Control4 projects in Composer Pro from a written spec, driving the software through the screen the way a person would. It works from a knowledge base of the company's standards and procedures, and gets tested on a virtual system before it goes near a real one.",
   },
   {
     title: "Software Lead",
